@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>3 free ads for your product | Hookset Creative</title>
-<meta name="description" content="Paste a product link. Get 3 ads of your real product in new scenes, one of them moving, checked against your photo. Free.">
+<title>3 free samples: ads for brands, clips for creators | Hookset Creative</title>
+<meta name="description" content="Brands: paste a product link and get 3 free ads of your real product. Creators: paste your podcast or channel and get 3 free edited clips. In English or Spanish.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 26 26%22%3E%3Crect x=%221%22 y=%221%22 width=%2224%22 height=%2224%22 rx=%227%22 fill=%22%230a0d18%22/%3E%3Cpath d=%22M9 7v7a4 4 0 0 0 8 0%22 fill=%22none%22 stroke=%22%23ffc24b%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,14 +38,31 @@ button.btn{border:0;cursor:pointer;justify-self:start}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:22px}
 .steps div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
 .steps b{display:block;font:700 16px var(--display);margin:6px 0 4px;color:var(--fg)}.steps p{font-size:15px;margin:0}
+.choose{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.choose button{font:700 15px var(--body);padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.choose button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+body[data-mode="brand"] .creator-only,body[data-mode="creator"] .brand-only{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 </style>
 </head>
-<body>
+<body data-mode="brand">
 <div class="wrap">
 <nav aria-label="Main">
   <a class="logo" href="/" aria-label="Hookset home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7v7a4 4 0 0 0 8 0" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg>hookset</a>
   <a class="back" href="/">← Back to the site</a>
 </nav>
+<div class="choose" role="group" aria-label="Choose a sample"><button type="button" data-pick="brand" aria-pressed="true">I'm a brand: 3 free ads</button><button type="button" data-pick="creator" aria-pressed="false">I'm a creator: 3 free clips</button></div>
+<div class="creator-only">
+<p class="mono">Free · for podcasters, coaches &amp; creators</p>
+<h1>3 free clips from your podcast, edited by a person.</h1>
+<p>Paste your podcast or channel link. Within 3 business days we email you 3 edited 9:16 clips: the moments with a real hook, reframed, captioned and ready to post. In English or Spanish. No call, no card. The clips are yours to post. <a href="/creadores">¿En español?</a></p>
+<div class="steps">
+  <div><span class="mono">01</span><b>Your link</b><p>We read the transcript of a recent episode.</p></div>
+  <div><span class="mono">02</span><b>The best moments</b><p>Picked for a strong open and a clear point, then edited by a person.</p></div>
+  <div><span class="mono">03</span><b>3 clips by email</b><p>9:16 with captions, plus caption text for each.</p></div>
+</div>
+</div>
+<div class="brand-only">
 <p class="mono">Free · for brands running Meta ads</p>
 <h1>3 free ads of your product. One of them moves.</h1>
 <p>Paste a product link. Within 3 business days we email you 3 ads: your real product placed in new scenes, one of them as a short moving Reel, each checked against your product photo. Plus a short note on the angle your reviews point to. No call, no card, no catch. The ads are yours to run.</p>
@@ -54,44 +71,57 @@ button.btn{border:0;cursor:pointer;justify-self:start}
   <div><span class="mono">02</span><b>New scenes, checked</b><p>Your real product in new settings, compared against your photo so it looks exactly right.</p></div>
   <div><span class="mono">03</span><b>3 ads by email</b><p>2 statics and 1 moving Reel, sized for Instagram and Facebook.</p></div>
 </div>
+</div>
 <div class="card">
   <form id="freeForm" novalidate>
-    <label>Product link<input id="f-link" type="url" placeholder="https://yourstore.com/products/..." required></label>
+    <label><span class="brand-only">Product link</span><span class="creator-only">Podcast or channel link</span><input id="f-link" type="url" placeholder="https://" required></label>
     <label>Your name<input id="f-name" autocomplete="name" required></label>
     <label>Work email<input id="f-email" type="email" autocomplete="email" required></label>
-    <label>Brand Instagram (optional)<input id="f-ig" placeholder="@yourbrand"></label>
-    <label>Monthly Meta ad spend<select id="f-spend"><option>Not running Meta ads yet</option><option>Under $1,000</option><option>$1,000–5,000</option><option>$5,000–20,000</option><option>$20,000+</option></select></label>
-    <label>Ad language<select id="f-lang"><option>English</option><option>Spanish</option><option>Both</option></select></label>
+    <label>Instagram or TikTok (optional)<input id="f-ig" placeholder="@yourhandle"></label>
+    <label class="brand-only">Monthly Meta ad spend<select id="f-spend"><option>Not running Meta ads yet</option><option>Under $1,000</option><option>$1,000–5,000</option><option>$5,000–20,000</option><option>$20,000+</option></select></label>
+    <label>Language<select id="f-lang"><option>English</option><option>Spanish</option><option>Both</option></select></label>
     <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-    <button class="btn" type="submit">Get my 3 free ads</button>
-    <p class="formnote" id="st">We make free ads for 20 brands a week. If we're full, we'll tell you when yours is up. We only use your details to send your ads. <a href="/terms">Terms</a></p>
+    <button class="btn" type="submit">Send my free samples</button>
+    <p class="formnote" id="st">We make free samples for 20 brands and creators a week. If we're full, we'll tell you when yours is up. We only use your details to send your ads. <a href="/terms">Terms</a></p>
   </form>
 </div>
 <h2>Good to know</h2>
-<ul>
+<ul class="brand-only">
   <li><strong>Who it's for:</strong> home, kitchen, pet, baby and gadget brands. We don't take supplements, weight loss, CBD, alcohol or finance.</li>
   <li><strong>Your product stays your product.</strong> Every scene starts from your own photo and is checked against it. If a detail is off, we fix it.</li>
   <li><strong>Real claims only.</strong> We only use claims from your own site and quotes from real public reviews.</li>
   <li><strong>Want more?</strong> The $150 trial is 10 ads on one product, including a Reel. <a href="/#pricing">See pricing</a>.</li>
 </ul>
+<ul class="creator-only">
+  <li><strong>Who it's for:</strong> business, marketing, sales and AI-for-business podcasters, coaches and course creators. We don't clip trading signals, crypto or get-rich programs.</li>
+  <li><strong>Your words stay your words.</strong> We cut and caption what you said; we never change it.</li>
+  <li><strong>Want more?</strong> The $150 pilot is 4 clips, and monthly plans start at $450. <a href="/creators#plans">See creator plans</a>.</li>
+</ul>
 <footer><span>© 2026 Hookset Creative · San Jose, CA</span><span><a href="mailto:hello@hooksetcreative.com">hello@hooksetcreative.com</a> · <a href="/terms">Terms &amp; refunds</a></span></footer>
 </div>
 <script>
+(function(){
+  var picks=document.querySelectorAll('[data-pick]');
+  function setMode(m){document.body.setAttribute('data-mode',m);picks.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pick')===m?'true':'false');});}
+  picks.forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-pick'));});});
+  if(location.hash==='#clips'||/[?&]for=creator/.test(location.search))setMode('creator');
+})();
 (function(){
   var f=document.getElementById('freeForm'),st=document.getElementById('st'),btn=f.querySelector('button');
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var link=document.getElementById('f-link'),name=document.getElementById('f-name'),email=document.getElementById('f-email');
-    if(!link.value.trim()||!name.value.trim()||!email.value.trim()||!email.checkValidity()){st.className='formnote';st.textContent='Add a product link, your name and a valid work email.';return;}
+    var creator=document.body.getAttribute('data-mode')==='creator';
+    if(!link.value.trim()||!name.value.trim()||!email.value.trim()||!email.checkValidity()){st.className='formnote';st.textContent='Add your link, your name and a valid email.';return;}
     if(f.botcheck.checked) return;
-    var data={access_key:'af8ab62a-09b2-4fe9-b5a4-628c84eef371',subject:'FREE 3 ADS request: '+link.value.trim(),from_name:'Hookset free ads page',
-      name:name.value.trim(),email:email.value.trim(),product_link:link.value.trim(),instagram:document.getElementById('f-ig').value.trim(),
-      meta_spend:document.getElementById('f-spend').value,ad_language:document.getElementById('f-lang').value};
+    var data={access_key:'af8ab62a-09b2-4fe9-b5a4-628c84eef371',subject:(creator?'FREE 3 CLIPS request: ':'FREE 3 ADS request: ')+link.value.trim(),from_name:'Hookset free samples page',
+      type:creator?'Creator':'Brand',name:name.value.trim(),email:email.value.trim(),link:link.value.trim(),social:document.getElementById('f-ig').value.trim(),
+      meta_spend:creator?'n/a':document.getElementById('f-spend').value,language:document.getElementById('f-lang').value};
     btn.disabled=true;btn.textContent='Sending…';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json();})
-      .then(function(j){if(!j.success)throw new Error(j.message||'failed');st.className='sent';st.textContent='Got it, '+data.name.split(' ')[0]+'. Your 3 ads will land in your inbox within 3 business days.';f.reset();btn.textContent='Sent';})
-      .catch(function(){btn.disabled=false;btn.textContent='Get my 3 free ads';st.className='formnote';st.innerHTML='That didn\'t go through. Email your product link to <a href="mailto:hello@hooksetcreative.com">hello@hooksetcreative.com</a> instead.';});
+      .then(function(j){if(!j.success)throw new Error(j.message||'failed');st.className='sent';st.textContent='Got it, '+data.name.split(' ')[0]+'. Your 3 '+(creator?'clips':'ads')+' will land in your inbox within 3 business days.';f.reset();btn.textContent='Sent';})
+      .catch(function(){btn.disabled=false;btn.textContent='Send my free samples';st.className='formnote';st.innerHTML='That didn\'t go through. Email your link to <a href="mailto:hello@hooksetcreative.com">hello@hooksetcreative.com</a> instead.';});
   });
 })();
 </script>
