@@ -69,6 +69,11 @@ summary::after{content:"+";font-family:var(--mono);color:var(--accent)}
 details[open] summary::after{content:"\2212"}
 details p{margin-top:8px}
 footer{margin-top:64px;color:var(--muted);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.region{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.region button{font:700 14px var(--body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.region button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.founding{margin-top:18px;background:var(--surface);border:1px dashed var(--accent);border-radius:18px;padding:18px 20px}
+.founding p{margin:0}
 @media (max-width:860px){.steps,.prices{grid-template-columns:1fr 1fr}.split,.form{grid-template-columns:1fr}}
 @media (max-width:540px){.steps,.prices,form{grid-template-columns:1fr}.form{padding:24px}}
 </style>
@@ -122,12 +127,14 @@ footer{margin-top:64px;color:var(--muted);font-size:14px;display:flex;gap:16px;f
 <section id="plans">
   <h2>Plans</h2>
   <p>Pause or cancel anytime. Every clip arrives in 9:16 with captions, sized for TikTok, Reels and Shorts.</p>
+  <div class="region" role="group" aria-label="Pricing region"><button type="button" data-region="us" aria-pressed="true">United States (USD)</button><button type="button" data-region="eu" aria-pressed="false">Spain &amp; Europe (EUR)</button><button type="button" data-region="la" aria-pressed="false">Latin America (USD)</button></div>
   <div class="prices">
-    <div class="price"><h3>Pilot</h3><div class="amount">$150 <small>once</small></div><ul><li>4 clips from one episode</li><li>English or Spanish</li><li>Delivered in 3 business days</li></ul><a class="btn" href="#start">Start a pilot</a></div>
-    <div class="price"><h3>Creator</h3><div class="amount">$450 <small>/ month</small></div><ul><li>12 clips a month</li><li>One language</li><li>Delivered weekly</li><li>1 revision round per batch</li></ul><a class="btn" href="#start">Start with a pilot</a></div>
-    <div class="price feature"><h3>Creator Plus</h3><div class="amount">$750 <small>/ month</small></div><ul><li>20 clips a month</li><li>One language</li><li>Delivered weekly</li><li>2 revision rounds per batch</li><li>A short note on which hooks worked</li></ul><a class="btn primary" href="#start">Start with a pilot</a></div>
-    <div class="price"><h3>Bilingual</h3><div class="amount">$1,000 <small>/ month</small></div><ul><li>20 clips a month</li><li>Each one in English and Spanish</li><li>Delivered weekly</li><li>2 revision rounds per batch</li></ul><a class="btn" href="#start">Start with a pilot</a></div>
+    <div class="price"><h3>Pilot</h3><div class="amount"><span class="p" data-us="$150" data-eu="€140" data-la="$120">$150</span> <small>once</small></div><ul><li>4 clips from one episode</li><li>English or Spanish</li><li>Delivered in 3 business days</li></ul><a class="btn" href="#start">Start a pilot</a></div>
+    <div class="price"><h3>Creator</h3><div class="amount"><span class="p" data-us="$450" data-eu="€390" data-la="$300">$450</span> <small>/ month</small></div><ul><li>12 clips a month</li><li>One language</li><li>Delivered weekly</li><li>1 revision round per batch</li></ul><a class="btn" href="#start">Start with a pilot</a></div>
+    <div class="price feature"><h3>Creator Plus</h3><div class="amount"><span class="p" data-us="$750" data-eu="€650" data-la="$500">$750</span> <small>/ month</small></div><ul><li>20 clips a month</li><li>One language</li><li>Delivered weekly</li><li>2 revision rounds per batch</li><li>A short note on which hooks worked</li></ul><a class="btn primary" href="#start">Start with a pilot</a></div>
+    <div class="price"><h3>Bilingual</h3><div class="amount"><span class="p" data-us="$1,000" data-eu="€900" data-la="$750">$1,000</span> <small>/ month</small></div><ul><li>20 clips a month</li><li>Each one in English and Spanish</li><li>Delivered weekly</li><li>2 revision rounds per batch</li></ul><a class="btn" href="#start">Start with a pilot</a></div>
   </div>
+  <div class="founding"><p><strong>Founding rate for our first 3 creators:</strong> the Creator plan (12 clips a month) for <strong id="foundingPrice">$350</strong>/month for your first 3 months, in exchange for a short testimonial and permission to share your results. Ask for it in the form.</p></div>
 </section>
 
 <section id="start">
@@ -143,7 +150,7 @@ footer{margin-top:64px;color:var(--muted);font-size:14px;display:flex;gap:16px;f
       <label>Email<input id="c-email" type="email" autocomplete="email" required></label>
       <label class="full">Podcast or channel link<input id="c-link" type="url" placeholder="https://youtube.com/@yourchannel" required></label>
       <label>Clip language<select id="c-lang"><option>English</option><option>Spanish</option><option>Both</option></select></label>
-      <label>Interested in<select id="c-plan"><option>Pilot ($150)</option><option>Creator ($450/mo)</option><option>Creator Plus ($750/mo)</option><option>Bilingual ($1,000/mo)</option><option>Not sure yet</option></select></label>
+      <label>Interested in<select id="c-plan"><option>Pilot ($150)</option><option>Founding rate (first 3 creators)</option><option>Creator ($450/mo)</option><option>Creator Plus ($750/mo)</option><option>Bilingual ($1,000/mo)</option><option>Not sure yet</option></select></label>
       <label class="full">Anything we should know? (optional)<textarea id="c-notes" placeholder="Best episode to start with, topics to avoid, where you post"></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <button class="btn primary" type="submit" style="justify-self:start">Request a pilot</button>
@@ -180,6 +187,21 @@ footer{margin-top:64px;color:var(--muted);font-size:14px;display:flex;gap:16px;f
       .then(function(j){if(!j.success)throw new Error(j.message||'failed');st.className='sent';st.textContent='Got it, '+data.name.split(' ')[0]+'. We\'ll email you within one business day.';f.reset();btn.textContent='Sent';})
       .catch(function(){btn.disabled=false;btn.textContent='Request a pilot';st.className='formnote';st.innerHTML='That didn\'t go through. Email your link to <a href="mailto:hello@hooksetcreative.com">hello@hooksetcreative.com</a> instead.';});
   });
+})();
+</script>
+<script>
+(function(){
+  var btns=document.querySelectorAll('[data-region]'),fp=document.getElementById('foundingPrice');
+  var F={us:'$350',eu:'€300',la:'$240'};
+  function set(r){document.querySelectorAll('.p').forEach(function(el){el.textContent=el.getAttribute('data-'+r);});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-region')===r?'true':'false');});
+    if(fp)fp.textContent=F[r];}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-region'));});});
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  var r='us';
+  if(/^Europe\//.test(tz))r='eu';
+  else if(/^America\/(Mexico_City|Monterrey|Merida|Cancun|Chihuahua|Hermosillo|Mazatlan|Bogota|Lima|Santiago|Argentina|Buenos_Aires|Caracas|Montevideo|Asuncion|La_Paz|Guayaquil|Guatemala|El_Salvador|Tegucigalpa|Managua|Costa_Rica|Panama|Santo_Domingo|Havana)/.test(tz))r='la';
+  set(r);
 })();
 </script>
 </body>
