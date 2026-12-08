@@ -127,8 +127,7 @@ footer{margin-top:64px;color:var(--muted);font-size:14px;display:flex;gap:16px;f
 <section id="plans">
   <h2>Plans</h2>
   <p>Pause or cancel anytime. Every clip arrives in 9:16 with captions, sized for TikTok, Reels and Shorts.</p>
-  <div class="region" role="group" aria-label="Pricing region"><button type="button" data-region="us" aria-pressed="true">United States (USD)</button><button type="button" data-region="eu" aria-pressed="false">Spain &amp; Europe (EUR)</button><button type="button" data-region="la" aria-pressed="false">Latin America (USD)</button></div>
-  <div class="prices">
+    <div class="prices">
     <div class="price"><h3>Pilot</h3><div class="amount"><span class="p" data-us="$150" data-eu="€140" data-la="$120">$150</span> <small>once</small></div><ul><li>4 clips from one episode</li><li>English or Spanish</li><li>Delivered in 3 business days</li></ul><a class="btn" href="#start">Start a pilot</a></div>
     <div class="price"><h3>Creator</h3><div class="amount"><span class="p" data-us="$450" data-eu="€390" data-la="$300">$450</span> <small>/ month</small></div><ul><li>12 clips a month</li><li>One language</li><li>Delivered weekly</li><li>1 revision round per batch</li></ul><a class="btn" href="#start">Start with a pilot</a></div>
     <div class="price feature"><h3>Creator Plus</h3><div class="amount"><span class="p" data-us="$750" data-eu="€650" data-la="$500">$750</span> <small>/ month</small></div><ul><li>20 clips a month</li><li>One language</li><li>Delivered weekly</li><li>2 revision rounds per batch</li><li>A short note on which hooks worked</li></ul><a class="btn primary" href="#start">Start with a pilot</a></div>
@@ -199,8 +198,6 @@ footer{margin-top:64px;color:var(--muted);font-size:14px;display:flex;gap:16px;f
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-region'));});});
   var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
   var r='us';
-  if(/^Europe\//.test(tz))r='eu';
-  else if(/^America\/(Mexico_City|Monterrey|Merida|Cancun|Chihuahua|Hermosillo|Mazatlan|Bogota|Lima|Santiago|Argentina|Buenos_Aires|Caracas|Montevideo|Asuncion|La_Paz|Guayaquil|Guatemala|El_Salvador|Tegucigalpa|Managua|Costa_Rica|Panama|Santo_Domingo|Havana)/.test(tz))r='la';
   set(r);
 })();
 </script>
